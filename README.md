@@ -6,6 +6,8 @@
 >
 > Use only for development with disposable secondary disks in an isolated test machine or VM. Keep the operating system, paging, hibernation, crash-dump storage, and valuable data off filtered devices. Do not deploy this driver in production.
 
+**Maintenance status:** This repository preserves the original proof of concept and is not actively maintained. Another developer forked the project and has continued development elsewhere.
+
 QueueCache is an old experiment in using a memory-backed write queue to improve the apparent responsiveness of slow Windows storage volumes. It copies eligible write data into nonpaged pool, completes the original request, and sends the queued operation to the lower storage driver from a worker thread. Reads consult pending cached writes before reading the remaining ranges from disk.
 
 The source is provided for investigation and further development. It has no validated production configuration, supported installation procedure, or demonstrated protection against data loss. The existing shutdown handler, queue limits, memory-condition checks, and cache control commands are incomplete safeguards.
